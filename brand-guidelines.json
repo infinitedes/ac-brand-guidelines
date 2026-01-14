@@ -1,0 +1,337 @@
+{
+  "brand": "Applied Creativity",
+  "version": "1.0",
+  "last_updated": "2025-12-17",
+
+  "colors": {
+    "primary": {
+      "teal": {
+        "hex": "#41c2cf",
+        "variants": {
+          "light_teal": "#a8e6ed",
+          "hover": "#35a8b5"
+        },
+        "usage": "Primary brand color. Use for headlines, CTAs, key visual elements, buttons, accent elements. Represents innovation, clarity, forward-thinking.",
+        "accessibility": "Ensure sufficient contrast with white text (AA compliant)"
+      }
+    },
+    "secondary": {
+      "lavender": {
+        "hex": "#b9c0fa",
+        "variants": {
+          "light_lavender": "#eaecfd"
+        },
+        "usage": "Cards, feature sections, soft backgrounds. Creates calm, approachable aesthetic.",
+        "context": "Represents intuition, creativity, thoughtful collaboration"
+      },
+      "purple": {
+        "hex": "#9B59B6",
+        "usage": "Process diagrams (Understanding stage), gradients. Use sparingly to support teal.",
+        "context": "Represents intuition, creativity, subconscious thinking"
+      },
+      "lime_green": {
+        "hex": "#b9f0a1",
+        "variants": {
+          "light_lime": "#d4f7b8"
+        },
+        "usage": "Accent color for process diagrams (Viewpoints stage), highlighting outcomes, success states. Use strategically for emphasis.",
+        "context": "Represents solutions, growth, validation, energy"
+      }
+    },
+    "neutrals": {
+      "black": {
+        "hex": "#000000",
+        "usage": "Text, headlines, high contrast elements, split-screen layouts"
+      },
+      "charcoal": {
+        "hex": "#363737",
+        "usage": "Body text, subdued headings (especially on web)"
+      },
+      "white": {
+        "hex": "#FFFFFF",
+        "usage": "Backgrounds, negative space, text on dark backgrounds"
+      },
+      "light_grey": {
+        "hex": "#F5F5F5",
+        "usage": "Subtle backgrounds, cards, content sections"
+      },
+      "medium_grey": {
+        "hex": "#e7e6e6",
+        "usage": "Borders, dividers, secondary backgrounds"
+      },
+      "beige": {
+        "hex": "#E8E4DC",
+        "usage": "Warm neutral alternative for presentations, softer than pure white"
+      }
+    },
+    "gradients": {
+      "hero_gradient_light": {
+        "value": "linear-gradient(45deg, rgba(65,194,207,0.35) 1%, rgba(184,192,255,0.31) 53%)",
+        "usage": "Hero sections, feature backgrounds. Soft, subtle blend of teal and lavender.",
+        "description": "Creates ethereal, approachable backdrop without overwhelming content. Use for primary hero sections."
+      },
+      "hero_gradient_dark": {
+        "value": "linear-gradient(45deg, rgba(65,194,207,1) 1%, rgba(184,192,255,1) 53%)",
+        "usage": "Bold hero sections, statement backgrounds, full-color features.",
+        "description": "Full-strength gradient for high-impact sections. Use sparingly for maximum effect."
+      }
+    },
+    "process_palette": {
+      "understanding": "#9B59B6",
+      "speculation": "#41c2cf",
+      "viewpoints": "#b9f0a1",
+      "description": "Three-stage color system for Applied Creativity Process diagrams"
+    }
+  },
+
+  "typography": {
+    "primary_font": {
+      "family": "Aeonik",
+      "weights": ["Light", "Regular", "Medium", "Bold", "Black"],
+      "usage": "All brand materials: presentations, documents, print, branded graphics",
+      "characteristics": "Modern geometric sans-serif. Clean, contemporary, distinctive.",
+      "license": "Commercial font - licensed for Applied Creativity use"
+    },
+    "web_fallback": {
+      "family": "Figtree",
+      "weights": [300, 400, 500, 600, 700, 800, 900],
+      "usage": "Web applications where Aeonik cannot be hosted (Substack, third-party platforms)",
+      "note": "Use Aeonik for web when self-hosting is available. Figtree available via Google Fonts."
+    },
+    "fallback_stack": {
+      "fonts": ["Aeonik", "Figtree", "SF Pro Display", "Inter", "Segoe UI", "Roboto", "sans-serif"],
+      "usage": "Complete font stack for maximum compatibility"
+    },
+    "hierarchy": {
+      "h1": {
+        "weight": "Bold",
+        "case": "sentence case",
+        "usage": "Main headlines, slide titles"
+      },
+      "h2": {
+        "weight": "Medium",
+        "case": "sentence case",
+        "usage": "Section headings"
+      },
+      "h3": {
+        "weight": "Medium",
+        "usage": "Subheadings"
+      },
+      "body": {
+        "weight": "Regular",
+        "usage": "Body text, paragraphs, descriptions"
+      },
+      "light": {
+        "weight": "Light",
+        "usage": "Large display text, quotes, minimal emphasis"
+      },
+      "emphasis": {
+        "weight": "Black",
+        "usage": "Strong emphasis, key statistics, pull quotes"
+      }
+    },
+    "logo_typography": {
+      "font": "Aeonik",
+      "weight": "Regular or Medium",
+      "style": "Lowercase geometric sans-serif",
+      "spacing": "Tight letter-spacing",
+      "case": "all lowercase ('applied creativity')",
+      "note": "Never use uppercase or title case for logo wordmark"
+    }
+  },
+
+  "logo": {
+    "wordmark": {
+      "text": "applied creativity",
+      "case": "all lowercase",
+      "color": "black (primary) or white (on dark backgrounds)",
+      "never": "Do not use uppercase, title case, or other colors"
+    },
+    "icon": {
+      "description": "Neural network brain - interconnected nodes forming brain shape",
+      "color": "teal (#41c2cf)",
+      "style": "Line-based, geometric, clean",
+      "usage": "Can be used standalone as brand mark or alongside wordmark"
+    },
+    "layout": {
+      "horizontal": "Wordmark left, icon right (standard)",
+      "stacked": "Icon above wordmark (for vertical formats)",
+      "icon_only": "Acceptable when brand is established in context"
+    },
+    "clearspace": "Minimum clearspace equals height of lowercase 'a' in wordmark",
+    "minimum_size": "Logo should never appear smaller than 120px wide (digital) or 30mm (print)"
+  },
+
+  "design_principles": {
+    "visual_tone": [
+      "Professional yet approachable",
+      "Intellectual without being academic",
+      "Clean and minimal, not corporate",
+      "Contemporary and forward-thinking",
+      "Human-centered, not tech-centric"
+    ],
+    "layout_philosophy": {
+      "white_space": "Generous. Let content breathe. Never cram.",
+      "balance": "Asymmetric balance preferred over rigid symmetry",
+      "hierarchy": "Clear visual hierarchy through size, weight, color",
+      "grids": "Use structured grids but allow for visual interest"
+    },
+    "contrast": {
+      "split_screen": "Bold contrast between teal and black sections",
+      "text_on_color": "Ensure AA accessibility compliance (4.5:1 for body, 3:1 for large text)",
+      "emphasis": "Use color and scale for emphasis, not decoration"
+    }
+  },
+
+  "layout_patterns": {
+    "presentations": {
+      "title_slides": "Full teal background with white or black text, or gradient backgrounds",
+      "content_slides": "Split-screen (50/50 or 60/40) - teal left/black right or inverse",
+      "quote_slides": "Full color background (teal, black, or beige) with large, minimal text",
+      "diagram_slides": "White or light grey background with color-coded elements"
+    },
+    "web": {
+      "hero_sections": "Gradient backgrounds with large, bold headlines. Teal accent elements for CTAs.",
+      "content_blocks": "Card-based layout with light grey or lavender backgrounds",
+      "CTAs": "Teal buttons/elements on white, light grey, or lavender backgrounds",
+      "navigation": "Minimal, text-based with teal hover states"
+    },
+    "diagrams": {
+      "process_flows": "Circular or sequential with color-coded stages (purple → teal → lime green)",
+      "icons": "Simple line icons in black or teal",
+      "connections": "Clean lines showing relationships between concepts"
+    }
+  },
+
+  "imagery": {
+    "photography_style": {
+      "type": "Conceptual/metaphorical",
+      "examples": [
+        "Brain in jar (metaphor for thinking)",
+        "Abstract landscapes",
+        "People in thoughtful poses (never stock-looking)",
+        "Objects that represent concepts (not literal)"
+      ],
+      "treatment": "Natural, not overly processed. Subtle desaturation acceptable.",
+      "avoid": [
+        "Generic stock photography",
+        "Cheesy business handshakes",
+        "Obvious tech imagery (keyboards, screens)",
+        "Literal interpretations"
+      ]
+    },
+    "illustrations": {
+      "style": "Line-based, geometric, clean",
+      "examples": "Neural network brain, simple icons, process diagrams",
+      "color": "Primarily teal and black, with lavender/lime green accents",
+      "complexity": "Simple and clear, never decorative or ornate"
+    },
+    "gradients": {
+      "usage": "Hero sections, feature backgrounds. Two variants available: light (subtle, approachable) and dark (bold, impactful).",
+      "direction": "Teal → lavender blend (hero gradients), or purple → teal → lime green (process journey)",
+      "application": "Backgrounds, hero images, conceptual elements, statement sections"
+    }
+  },
+
+  "iconography": {
+    "style": "Minimal line icons",
+    "library": "Lucide Icons (for web/digital), custom line icons (for brand-specific needs)",
+    "weight": "1.5-2px stroke weight",
+    "corners": "Rounded (subtle)",
+    "color": "Black, teal, or white (context dependent)",
+    "examples": "Brain network, brain-circuit, lightbulb (ideas), presentation (workshops), people (collaboration)"
+  },
+
+  "voice_alignment": {
+    "note": "Visual brand supports voice-dna.json principles",
+    "how": [
+      "Clean design = clarity of thinking",
+      "Teal = energy, innovation, and forward momentum",
+      "Lavender = calm collaboration and thoughtful process",
+      "Lime green = growth, solutions, and validation",
+      "Minimal aesthetic = 'no fluff' writing philosophy",
+      "Conceptual imagery = metaphorical thinking",
+      "Professional yet approachable = authentic, human voice"
+    ]
+  },
+
+  "applications": {
+    "presentations": {
+      "primary_use": "Workshop decks, client presentations, thought leadership talks",
+      "template_structure": "Title slide (full teal or gradient) → content slides (split-screen) → closing (full color)",
+      "fonts": "Aeonik throughout (all weights available)",
+      "spacing": "Generous margins, never cramped"
+    },
+    "web_digital": {
+      "primary_use": "Website, Substack, LinkedIn graphics",
+      "fonts": "Aeonik when self-hosting, Figtree for third-party platforms",
+      "responsive": "Mobile-first design, ensure teal accents and gradients work at all sizes",
+      "performance": "Optimize images, use web-safe formats"
+    },
+    "print": {
+      "primary_use": "One-pagers, workshop materials, business cards",
+      "fonts": "Aeonik (all weights)",
+      "color_mode": "CMYK conversion required - test teal vibrancy (ensure #41c2cf translates accurately)",
+      "paper": "White or natural (never glossy or heavy stock)"
+    },
+    "social_media": {
+      "formats": "Quote cards, process diagrams, thought starters",
+      "style": "Clean, minimal, single-concept focus",
+      "color": "Teal accents on white, light grey, or lavender backgrounds. Gradient backgrounds for feature posts."
+    }
+  },
+
+  "dos_and_donts": {
+    "do": [
+      "Use generous white space",
+      "Maintain high contrast for readability",
+      "Use teal strategically as accent and emphasis",
+      "Combine soft gradients (teal/lavender) for hero sections",
+      "Use light teal and light lime green for variety and visual interest",
+      "Keep imagery conceptual and metaphorical",
+      "Ensure all text meets accessibility standards",
+      "Use lowercase for logo wordmark",
+      "Let the neural network brain icon represent the brand",
+      "Use Aeonik for all brand typography (Figtree only for web fallback)",
+      "Create visual hierarchy through scale, weight, and color",
+      "Use Lucide Icons for professional, consistent iconography"
+    ],
+    "dont": [
+      "Don't use oversaturated or harsh colors",
+      "Don't use generic stock photography",
+      "Don't overcomplicate layouts",
+      "Don't use uppercase for logo",
+      "Don't use colors outside the defined palette",
+      "Don't cram content - let it breathe",
+      "Don't use decorative fonts or scripts",
+      "Don't use teal as background for large text blocks (use for accents and CTAs)",
+      "Don't mix other brand colors or introduce new accent colors",
+      "Don't attempt to create custom icons - use Lucide library"
+    ]
+  },
+
+  "accessibility": {
+    "color_contrast": "All text must meet WCAG AA standards (4.5:1 for body text, 3:1 for large text)",
+    "font_size": "Minimum 16px for body text on web, 14pt for print",
+    "readability": "Prioritise clarity - never sacrifice readability for aesthetics",
+    "alt_text": "Provide meaningful alt text for all images and diagrams"
+  },
+
+  "file_locations": {
+    "logo": "knowledge/ac-brand/AC-logo.png",
+    "logo_vector": "knowledge/ac-brand/AC-icon.ai",
+    "process_diagram": "knowledge/ac-brand/Apllied Creativity process diagram.pdf",
+    "presentation_template": "knowledge/ac-brand/Applied Creativity Introduction Deck.pdf",
+    "hero_imagery": "knowledge/ac-brand/Brain-Hero-Shot-colour.jpg"
+  },
+
+  "invocation": {
+    "how_to_use": "Reference this file when creating any visual materials: presentations, graphics, web designs, slides, social media assets, or documents requiring Applied Creativity branding",
+    "prompt_examples": [
+      "Create a slide deck using my brand guidelines",
+      "Design a LinkedIn graphic following my brand identity",
+      "Build a landing page that matches my brand",
+      "Generate a one-pager using Applied Creativity visual style"
+    ]
+  }
+}

@@ -1,0 +1,931 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applied Creativity - Brand Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+            background: #000;
+            color: #000;
+            overflow: hidden;
+        }
+
+        /* Presentation Container */
+        .presentation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Slide Container */
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Individual Slide */
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Slide Content Area */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px 100px;
+        }
+
+        /* Navigation Controls */
+        .slide-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(60px);
+            display: flex;
+            align-items: center;
+            gap: 0;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 6px 8px;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .slide-nav.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Navigation Hotspot */
+        .nav-hotspot {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            z-index: 99;
+            pointer-events: all;
+        }
+
+        .nav-btn {
+            width: 22px;
+            height: 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .nav-btn:hover:not(:disabled) svg {
+            stroke: #41c2cf;
+        }
+
+        .nav-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.3;
+        }
+
+        .nav-btn svg {
+            stroke: #000;
+            width: 14px;
+            height: 14px;
+            transition: stroke 0.3s ease;
+        }
+
+        /* Slide Indicators */
+        .slide-indicators {
+            display: flex;
+            gap: 4px;
+            padding: 0 11px;
+        }
+
+        .indicator {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #000;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .indicator:hover {
+            background: #41c2cf;
+        }
+
+        .indicator.active {
+            background: #41c2cf;
+            width: 4px;
+        }
+
+        /* Fade-in Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Content elements start hidden */
+        .slide:not(.active) .animate-content {
+            opacity: 0;
+        }
+
+        /* Active slide content fades in */
+        .slide.active .animate-content {
+            animation: fadeInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Staggered delays for multiple elements */
+        .slide.active .animate-content:nth-child(1) { animation-delay: 0.1s; }
+        .slide.active .animate-content:nth-child(2) { animation-delay: 0.2s; }
+        .slide.active .animate-content:nth-child(3) { animation-delay: 0.3s; }
+        .slide.active .animate-content:nth-child(4) { animation-delay: 0.4s; }
+        .slide.active .animate-content:nth-child(5) { animation-delay: 0.5s; }
+        .slide.active .animate-content:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Special handling for child elements within containers */
+        /* Set default state - all content starts hidden */
+        .hero-content > *,
+        .hero-image,
+        .gradient-circle,
+        .section-title,
+        .section-subtitle,
+        .grid-three,
+        .comparison-grid,
+        .card,
+        .statement-container > *,
+        .contact-container > * {
+            opacity: 0;
+        }
+
+        /* Active slide content fades in */
+        .slide.active .hero-content > *,
+        .slide.active .hero-image,
+        .slide.active .gradient-circle,
+        .slide.active .section-title,
+        .slide.active .section-subtitle,
+        .slide.active .grid-three,
+        .slide.active .comparison-grid,
+        .slide.active .statement-container > *,
+        .slide.active .contact-container > * {
+            animation: fadeInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Individual cards within grid-three */
+        .slide.active .card {
+            animation: fadeInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Stagger child elements */
+        .slide.active .gradient-circle-1 { animation-delay: 0.2s; }
+        .slide.active .gradient-circle-2 { animation-delay: 0.4s; }
+        .slide.active .gradient-circle-3 { animation-delay: 0.3s; }
+        .slide.active .hero-content > h1 { animation-delay: 0.5s; }
+        .slide.active .hero-content > p:nth-of-type(1) { animation-delay: 0.65s; }
+        .slide.active .hero-content > p:nth-of-type(2) { animation-delay: 0.8s; }
+        .slide.active .hero-content > img { animation-delay: 0.95s; }
+        .slide.active .hero-image { animation-delay: 0.7s; }
+
+        .slide.active .section-title { animation-delay: 0.5s; }
+        .slide.active .section-subtitle { animation-delay: 0.65s; }
+        .slide.active .grid-three { animation-delay: 0.8s; }
+        .slide.active .comparison-grid { animation-delay: 0.8s; }
+
+        /* Stagger individual cards */
+        .slide.active .card:nth-child(1) { animation-delay: 0.85s; }
+        .slide.active .card:nth-child(2) { animation-delay: 0.95s; }
+        .slide.active .card:nth-child(3) { animation-delay: 1.05s; }
+
+        .slide.active .statement-container > .statement-top { animation-delay: 0.5s; }
+        .slide.active .statement-container > .statement-bottom { animation-delay: 0.75s; }
+
+        .slide.active .contact-container > h2 { animation-delay: 0.5s; }
+        .slide.active .contact-container > p { animation-delay: 0.65s; }
+        .slide.active .contact-logo { animation-delay: 0.8s; }
+
+        /* SLIDE 1 - Hero */
+        .slide-hero {
+            background: #fff;
+            background-image: linear-gradient(45deg, rgba(65,194,207,0.35) 1%, rgba(184,192,255,0.31) 53%);
+        }
+
+        .hero-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 3.5vw, 3.5rem);
+            font-weight: 800;
+            color: #000;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 1.3vw, 1.25rem);
+            font-weight: 300;
+            color: #000;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .hero-content strong {
+            font-weight: 700;
+        }
+
+        .hero-logo {
+            width: 200px;
+            height: auto;
+            margin-top: calc(2rem + 40px);
+            display: block;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            max-width: 420px;
+            aspect-ratio: 1;
+        }
+
+        .brain-jar {
+            width: 120%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: 55% center;
+            opacity: 1;
+        }
+
+        /* SLIDE 2 - Learning Outcomes */
+        .slide-learning {
+            background: #F5F5F5;
+        }
+
+        .section-container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3vw, 2.75rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            color: #000;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1rem, 1.3vw, 1.125rem);
+            text-align: center;
+            margin-bottom: 48px;
+            color: #000;
+        }
+
+        /* Three Column Grid */
+        .grid-three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 32px 24px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 14px;
+            padding: 2px;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon svg {
+            width: 56px;
+            height: 56px;
+            stroke: #000;
+            stroke-width: 1.5;
+            transition: stroke 0.3s ease;
+        }
+
+        .card:hover .card-icon svg {
+            stroke: #41c2cf;
+        }
+
+        .card h3 {
+            font-size: clamp(1.125rem, 1.3vw, 1.25rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #000;
+        }
+
+        .card p {
+            font-size: clamp(0.875rem, 1vw, 0.95rem);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* SLIDE 3 - Comparison */
+        .slide-comparison {
+            background: #eaecfd;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .comparison-card {
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .comparison-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 14px;
+            padding: 2px;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .comparison-card:hover::after {
+            opacity: 1;
+        }
+
+        .comparison-card h3 {
+            font-size: clamp(1.125rem, 1.3vw, 1.35rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .comparison-card p {
+            font-size: clamp(0.875rem, 1vw, 0.95rem);
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .comparison-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .comparison-icon svg {
+            width: 48px;
+            height: 48px;
+            stroke: #000;
+            stroke-width: 1.5;
+            transition: stroke 0.3s ease;
+        }
+
+        .comparison-card:hover .comparison-icon svg {
+            stroke: #41c2cf;
+        }
+
+        /* SLIDE 4 - Statement */
+        .slide-statement .slide-content {
+            padding: 0;
+        }
+
+        .statement-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .statement-top {
+            flex: 1;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .statement-bottom {
+            flex: 1;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gradient-text-dark {
+            font-size: clamp(3rem, 7.5vw, 6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            padding: 0.1em 0;
+        }
+
+        .gradient-text-light {
+            font-size: clamp(2rem, 4.5vw, 3.25rem);
+            font-weight: 600;
+            line-height: 1.3;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            padding: 0.1em 0;
+        }
+
+        /* SLIDE 5 - Contact */
+        .slide-contact {
+            background: #000;
+            color: #fff;
+        }
+
+        .contact-container {
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .contact-container h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-container p {
+            font-size: clamp(1rem, 1.3vw, 1.25rem);
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .contact-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .contact-logo-img {
+            width: 200px;
+            height: auto;
+        }
+
+        /* Decorative gradient circles */
+        .gradient-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(0px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gradient-circle-1 {
+            width: 360px;
+            height: 360px;
+            top: 7.5%;
+            left: 30%;
+            z-index: 0;
+            background: rgb(65,194,207);
+        }
+
+        .slide.active .gradient-circle-1 {
+            opacity: 0.1 !important;
+        }
+
+        .gradient-circle-2 {
+            width: 420px;
+            height: 420px;
+            top: 18%;
+            right: 26%;
+            z-index: 0;
+            background: rgb(153,235,210);
+        }
+
+        .slide.active .gradient-circle-2 {
+            opacity: 0.125 !important;
+        }
+
+        .gradient-circle-3 {
+            width: 168px;
+            height: 168px;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+            background: rgb(184,192,255);
+        }
+
+        .slide.active .gradient-circle-3 {
+            opacity: 0.1 !important;
+        }
+
+        .slide-hero .hero-container {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SVG Gradient Definitions -->
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <linearGradient id="icon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="1%" stop-color="rgb(65,194,207)" />
+                <stop offset="53%" stop-color="rgb(184,192,255)" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Presentation Container -->
+    <div class="presentation">
+        <div class="slides" id="slides">
+
+            <!-- SLIDE 1: Hero -->
+            <div class="slide slide-hero">
+                <div class="slide-content">
+                    <!-- Decorative gradient circles -->
+                    <div class="gradient-circle gradient-circle-1"></div>
+                    <div class="gradient-circle gradient-circle-2"></div>
+                    <div class="gradient-circle gradient-circle-3"></div>
+
+                    <div class="hero-container">
+                        <div class="hero-content">
+                            <h1>Transformation Starts With How Your People Think Together</h1>
+                            <p>Change is on the agenda, and AI is only speeding it up. But to drive successful transformation, your people need to think better together.</p>
+                            <p><strong>Applied Creativity</strong> develops creative leadership across your organisation. Helping your teams think differently, collaborate more effectively, and utilise AI to solve the problems that matter.</p>
+                            <img src="AC-logo-teal-icon.svg" alt="Applied Creativity Logo" class="hero-logo">
+                        </div>
+                        <div class="hero-image">
+                            <img src="brain-jar.gif" alt="Brain in jar with gradient colors" class="brain-jar">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Learning Outcomes -->
+            <div class="slide slide-learning">
+                <div class="slide-content">
+                    <div class="section-container">
+                        <h2 class="section-title">Learning Outcomes</h2>
+                        <p class="section-subtitle">What Your People Will Take Away</p>
+
+                        <div class="grid-three">
+                            <div class="card">
+                                <div class="card-icon">
+                                    <i data-lucide="brain-circuit"></i>
+                                </div>
+                                <h3>Break habitual thinking</h3>
+                                <p>Proven frameworks to break habitual thinking and unlock breakthrough ideas.</p>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-icon">
+                                    <i data-lucide="lightbulb"></i>
+                                </div>
+                                <h3>Effective creative thinking</h3>
+                                <p>Hands-on experience of effective creative thinking techniques and AI-enhanced ideation.</p>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-icon">
+                                    <i data-lucide="presentation"></i>
+                                </div>
+                                <h3>Facilitation confidence</h3>
+                                <p>Greater confidence in facilitating and leading creative problem-solving sessions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Comparison -->
+            <div class="slide slide-comparison">
+                <div class="slide-content">
+                    <div class="section-container">
+                        <h2 class="section-title">What Makes Applied Creativity Different?</h2>
+
+                        <div class="comparison-grid">
+                            <div class="comparison-card">
+                                <div class="comparison-icon">
+                                    <i data-lucide="brain-circuit"></i>
+                                </div>
+                                <h3>Structured thinking powered by people and AI</h3>
+                                <p>Grounded in behavioural psychology and built for real-world collaboration. It tackles the messy reality of group thinking, using AI as a true thinking partner, not just a content generator.</p>
+                            </div>
+
+                            <div class="comparison-card">
+                                <div class="comparison-icon">
+                                    <i data-lucide="users"></i>
+                                </div>
+                                <h3>It works for everyone, not just 'creatives'</h3>
+                                <p>Designed for any room where ideas are shared, <strong>Applied Creativity</strong> helps leaders, teams and problem-solvers at every level unlock their thinking and collaborate more effectively.</p>
+                            </div>
+
+                            <div class="comparison-card">
+                                <div class="comparison-icon">
+                                    <i data-lucide="target"></i>
+                                </div>
+                                <h3>It moves beyond theory</h3>
+                                <p>Many frameworks sound good on paper but fall apart in real-world situations. This one's built for real work, real challenges and real teams.</p>
+                            </div>
+
+                            <div class="comparison-card">
+                                <div class="comparison-icon">
+                                    <i data-lucide="puzzle"></i>
+                                </div>
+                                <h3>It tackles behaviour, not just process</h3>
+                                <p>We address the unspoken issues that derail collaboration, such as discounting, assumptions and dominant voices, using policies and tools to make them visible and changeable.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: Statement -->
+            <div class="slide slide-statement">
+                <div class="slide-content">
+                    <div class="statement-container">
+                        <div class="statement-top">
+                            <h2 class="gradient-text-dark">Think Better Together</h2>
+                        </div>
+                        <div class="statement-bottom">
+                            <p class="gradient-text-light">Strategy + Design + AI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: Contact -->
+            <div class="slide slide-contact">
+                <div class="slide-content">
+                    <div class="contact-container">
+                        <h2>Let's Transform How Your Team Thinks Together</h2>
+                        <p><strong>Applied Creativity</strong> is a dynamic-thinking framework we coach teams to adopt. Combining behavioural psychology, human insight and AI to transform how people think, collaborate and solve problems together.</p>
+
+                        <div class="contact-logo">
+                            <img src="AC-logo-teal-icon-white-type.svg" alt="Applied Creativity Logo" class="contact-logo-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Hotspot -->
+        <div class="nav-hotspot" id="navHotspot"></div>
+
+        <!-- Navigation Controls - Fixed at bottom -->
+        <div class="slide-nav" id="slideNav">
+            <button class="nav-btn" id="prevBtn" onclick="previousSlide()">
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <div class="slide-indicators" id="indicators"></div>
+            <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+                <i data-lucide="chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Slide Navigation -->
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 5;
+        const slidesContainer = document.getElementById('slides');
+
+        // Initialize indicators
+        function initIndicators() {
+            const indicatorContainer = document.getElementById('indicators');
+            indicatorContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator' + (i === 0 ? ' active' : '');
+                indicator.onclick = () => goToSlide(i);
+                indicatorContainer.appendChild(indicator);
+            }
+        }
+
+        // Update slide position
+        function updateSlide() {
+            slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Update active slide class for animations
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update indicators
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            // Reinitialize Lucide icons after DOM changes
+            lucide.createIcons();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            }
+        });
+
+        // Premium Navigation Hover Effect
+        const navHotspot = document.getElementById('navHotspot');
+        const slideNav = document.getElementById('slideNav');
+        let hideTimeout;
+        let showTimeout;
+
+        navHotspot.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            clearTimeout(showTimeout);
+            showTimeout = setTimeout(() => {
+                slideNav.classList.add('visible');
+            }, 100);
+        });
+
+        navHotspot.addEventListener('mouseleave', () => {
+            clearTimeout(showTimeout);
+            clearTimeout(hideTimeout);
+            hideTimeout = setTimeout(() => {
+                slideNav.classList.remove('visible');
+            }, 400);
+        });
+
+        // Keep nav visible when hovering directly over it
+        slideNav.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            slideNav.classList.add('visible');
+        });
+
+        slideNav.addEventListener('mouseleave', () => {
+            clearTimeout(hideTimeout);
+            hideTimeout = setTimeout(() => {
+                slideNav.classList.remove('visible');
+            }, 400);
+        });
+
+        // Initialize
+        initIndicators();
+        lucide.createIcons();
+
+        // Set first slide as active on load
+        document.querySelector('.slide').classList.add('active');
+    </script>
+
+</body>
+</html>

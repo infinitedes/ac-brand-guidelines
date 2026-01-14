@@ -1,0 +1,1883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applied Creativity - Brand Guidelines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+            background: #000;
+            color: #000;
+            overflow: hidden;
+        }
+
+        /* Presentation Container */
+        .presentation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Slide Container */
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Individual Slide */
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Slide Content Area */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 60px 80px 100px;
+            overflow-y: auto;
+        }
+
+        /* Navigation Controls */
+        .slide-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(60px);
+            display: flex;
+            align-items: center;
+            gap: 0;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 6px 8px;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .slide-nav.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Navigation Hotspot */
+        .nav-hotspot {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            z-index: 99;
+            pointer-events: all;
+        }
+
+        .nav-btn {
+            width: 22px;
+            height: 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .nav-btn:hover:not(:disabled) svg {
+            stroke: #41c2cf;
+        }
+
+        .nav-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.3;
+        }
+
+        .nav-btn svg {
+            stroke: #000;
+            width: 14px;
+            height: 14px;
+            transition: stroke 0.3s ease;
+        }
+
+        /* Slide Indicators */
+        .slide-indicators {
+            display: flex;
+            gap: 4px;
+            padding: 0 11px;
+        }
+
+        .indicator {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #000;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .indicator:hover {
+            background: #41c2cf;
+        }
+
+        .indicator.active {
+            background: #41c2cf;
+            width: 4px;
+        }
+
+        /* Fade-in Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Content elements start hidden */
+        .slide:not(.active) .animate-content {
+            opacity: 0;
+        }
+
+        /* Hide entire inactive slides */
+        .slide:not(.active) {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Active slide content fades in */
+        .slide.active .animate-content {
+            animation: fadeInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Set default state - all content starts hidden */
+        .cover-logo,
+        .gradient-circle,
+        .section-label,
+        .page-title,
+        .page-subtitle,
+        .logo-display,
+        .logo-notes,
+        .brand-statement,
+        .colour-grid,
+        .colour-card,
+        .colour-info,
+        .colour-name,
+        .colour-values,
+        .tint-grid,
+        .tint-card,
+        .tint-info,
+        .tint-name,
+        .tint-values,
+        .type-specimen,
+        .type-sample,
+        .weight-showcase,
+        .weight-card,
+        .gradient-showcase,
+        .gradient-grid,
+        .gradient-item,
+        .gradient-info,
+        .card-showcase,
+        .example-card,
+        .photo-grid,
+        .photo-card,
+        .photo-single,
+        .photo-principles,
+        .do-dont-grid,
+        .do-dont-card,
+        .app-grid,
+        .app-card,
+        .application-example,
+        .application-notes,
+        .voice-principles,
+        .voice-card,
+        .contact-content > *,
+        .content-container *:not([class]) {
+            opacity: 0;
+        }
+
+        /* Active slide content fades in */
+        .slide.active .cover-logo,
+        .slide.active .gradient-circle,
+        .slide.active .cover-gif,
+        .slide.active .cover-title h1,
+        .slide.active .cover-version,
+        .slide.active .section-label,
+        .slide.active .page-title,
+        .slide.active .page-subtitle,
+        .slide.active .logo-display,
+        .slide.active .logo-notes,
+        .slide.active .brand-statement,
+        .slide.active .colour-grid,
+        .slide.active .colour-card,
+        .slide.active .colour-info,
+        .slide.active .colour-name,
+        .slide.active .colour-values,
+        .slide.active .tint-grid,
+        .slide.active .tint-card,
+        .slide.active .tint-info,
+        .slide.active .tint-name,
+        .slide.active .tint-values,
+        .slide.active .type-specimen,
+        .slide.active .type-sample,
+        .slide.active .weight-showcase,
+        .slide.active .weight-card,
+        .slide.active .gradient-showcase,
+        .slide.active .gradient-grid,
+        .slide.active .gradient-item,
+        .slide.active .gradient-info,
+        .slide.active .card-showcase,
+        .slide.active .example-card,
+        .slide.active .photo-grid,
+        .slide.active .photo-card,
+        .slide.active .photo-single,
+        .slide.active .photo-principles,
+        .slide.active .do-dont-grid,
+        .slide.active .do-dont-card,
+        .slide.active .app-grid,
+        .slide.active .app-card,
+        .slide.active .application-example,
+        .slide.active .application-notes,
+        .slide.active .voice-principles,
+        .slide.active .voice-card,
+        .slide.active .contact-content > *,
+        .slide.active .content-container *:not([class]) {
+            animation: fadeInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Stagger delays - consistent top-to-bottom flow */
+        .slide.active .section-label { animation-delay: 0.2s; }
+        .slide.active .page-title { animation-delay: 0.35s; }
+        .slide.active .page-subtitle { animation-delay: 0.5s; }
+        .slide.active .logo-display { animation-delay: 0.65s; }
+        .slide.active .logo-notes { animation-delay: 0.8s; }
+        .slide.active .brand-statement { animation-delay: 0.65s; }
+        .slide.active .colour-grid { animation-delay: 0.65s; }
+        .slide.active .tint-grid { animation-delay: 0.8s; }
+        .slide.active .type-specimen { animation-delay: 0.65s; }
+        .slide.active .type-sample { animation-delay: 0.8s; }
+        .slide.active .weight-showcase { animation-delay: 0.95s; }
+        .slide.active .gradient-showcase { animation-delay: 0.65s; }
+        .slide.active .gradient-grid { animation-delay: 0.65s; }
+        .slide.active .card-showcase { animation-delay: 0.8s; }
+        .slide.active .colour-grid { animation-delay: 0.65s; }
+        .slide.active .colour-card { animation-delay: 0.65s; }
+        .slide.active .colour-info { animation-delay: 0.8s; }
+        .slide.active .colour-name { animation-delay: 0.8s; }
+        .slide.active .colour-values { animation-delay: 0.8s; }
+        .slide.active .tint-grid { animation-delay: 0.8s; }
+        .slide.active .tint-card { animation-delay: 0.8s; }
+        .slide.active .tint-info { animation-delay: 0.95s; }
+        .slide.active .tint-name { animation-delay: 0.95s; }
+        .slide.active .tint-values { animation-delay: 0.95s; }
+        .slide.active .weight-showcase { animation-delay: 0.95s; }
+        .slide.active .weight-card { animation-delay: 0.95s; }
+        .slide.active .gradient-grid { animation-delay: 0.65s; }
+        .slide.active .gradient-item { animation-delay: 0.65s; }
+        .slide.active .gradient-info { animation-delay: 0.8s; }
+        .slide.active .card-showcase { animation-delay: 0.8s; }
+        .slide.active .example-card { animation-delay: 0.8s; }
+        .slide.active .photo-grid { animation-delay: 0.65s; }
+        .slide.active .photo-card { animation-delay: 0.65s; }
+        .slide.active .photo-single { animation-delay: 0.65s; }
+        .slide.active .photo-principles { animation-delay: 0.8s; }
+        .slide.active .do-dont-grid { animation-delay: 0.8s; }
+        .slide.active .do-dont-card { animation-delay: 0.8s; }
+        .slide.active .app-grid { animation-delay: 0.65s; }
+        .slide.active .app-card { animation-delay: 0.65s; }
+        .slide.active .application-example { animation-delay: 0.65s; }
+        .slide.active .application-notes { animation-delay: 0.8s; }
+        .slide.active .voice-principles { animation-delay: 0.65s; }
+        .slide.active .voice-card { animation-delay: 0.65s; }
+        .slide.active .content-container *:not([class]) { animation-delay: 0.8s; }
+        .slide.active .contact-content > h2 { animation-delay: 0.5s; }
+        .slide.active .contact-content > p:first-of-type { animation-delay: 0.65s; }
+        .slide.active .contact-content > img { animation-delay: 0.8s; }
+        .slide.active .contact-content > p:last-of-type { animation-delay: 0.95s; }
+
+        /* Cover slide animation */
+        .slide.active .cover-logo { animation-delay: 0.5s; }
+        .slide.active .gradient-circle-1 { animation-delay: 0.2s; }
+        .slide.active .gradient-circle-2 { animation-delay: 0.4s; }
+        .slide.active .gradient-circle-3 { animation-delay: 0.3s; }
+        .slide.active .cover-gif { animation-delay: 0.6s; }
+        .slide.active .cover-title h1 { animation-delay: 0.8s; }
+        .slide.active .cover-version { animation-delay: 1s; }
+
+        /* COVER SLIDE */
+        .slide-cover {
+            background: #000;
+            color: #fff;
+        }
+
+        .cover-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .cover-logo {
+            text-align: right;
+        }
+
+        .cover-logo img {
+            width: 150px;
+            height: auto;
+        }
+
+        .cover-title {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .cover-gif {
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-top: -104px;
+            margin-bottom: 20px;
+            align-self: center;
+            opacity: 0;
+        }
+
+        .cover-gif img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cover-title h1 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-top: 30px;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+        }
+
+        .cover-version {
+            font-size: clamp(1rem, 1.2vw, 1.25rem);
+            font-weight: 300;
+            opacity: 0;
+        }
+
+        /* Decorative gradient circles */
+        .gradient-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(0px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gradient-circle-1 {
+            width: 360px;
+            height: 360px;
+            top: 7.5%;
+            left: 30%;
+            z-index: 0;
+            background: rgb(65,194,207);
+        }
+
+        .slide.active .gradient-circle-1 {
+            opacity: 0.14 !important;
+        }
+
+        .gradient-circle-2 {
+            width: 420px;
+            height: 420px;
+            top: 18%;
+            left: 50%;
+            z-index: 0;
+            background: url('../../knowledge/ac-brand/AC-icon-punch.svg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .slide.active .gradient-circle-2 {
+            opacity: 0.14 !important;
+        }
+
+        .gradient-circle-3 {
+            width: 168px;
+            height: 168px;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+            background: rgb(184,192,255);
+        }
+
+        .slide.active .gradient-circle-3 {
+            opacity: 0.14 !important;
+        }
+
+        .slide-cover .cover-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CONTENT SLIDES */
+        .content-container {
+            width: 100%;
+            max-width: 1200px;
+            padding-top: 27px;
+        }
+
+        .slide-white {
+            background: #fff;
+        }
+
+        .slide-light-grey {
+            background: #f5f5f5;
+        }
+
+        .slide-dark {
+            background: #000;
+            color: #fff;
+        }
+
+        .slide-gradient {
+            background: linear-gradient(45deg, rgba(65,194,207,0.35) 1%, rgba(184,192,255,0.31) 53%), #fff;
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            margin-bottom: 40px;
+            border-top: 1px solid #000;
+            padding-top: 20px;
+        }
+
+        .slide-dark .section-label {
+            border-top-color: #fff;
+        }
+
+        .page-title {
+            font-size: clamp(2rem, 3vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 80px;
+        }
+
+        .page-subtitle {
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 300;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            max-width: 40%;
+        }
+
+        /* Large tablet and below */
+        @media (max-width: 1200px) {
+            /* Descriptions go full width */
+            .page-subtitle,
+            .logo-notes {
+                max-width: 100% !important;
+            }
+
+            /* Tint grid: 4 columns -> 2 columns (2 rows of 2) */
+            .tint-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        /* Tablet and below */
+        @media (max-width: 1024px) {
+            .slide-content {
+                padding: 50px 60px 100px;
+            }
+
+            .content-container {
+                padding-top: 20px;
+            }
+
+            /* Grids: 3 columns -> 2 columns */
+            .weight-showcase,
+            .card-showcase,
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide-content {
+                padding: 40px 40px 100px;
+            }
+
+            .content-container {
+                padding-top: 15px;
+            }
+
+            .logo-display img {
+                max-width: 350px;
+            }
+
+            .brand-statement {
+                padding: 60px 0 100px;
+            }
+
+            /* All multi-column grids -> single column except tint-grid and photo-grid */
+            .colour-grid,
+            .weight-showcase,
+            .gradient-grid,
+            .card-showcase,
+            .do-dont-grid,
+            .app-grid {
+                grid-template-columns: 1fr !important;
+                gap: 16px;
+            }
+
+            /* Tint grid and photo grid stay at 2 columns */
+            .tint-grid,
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 16px;
+            }
+
+            /* Adjust type sample size */
+            .type-sample {
+                font-size: 32px;
+                padding: 24px;
+            }
+
+            .weight-card .sample {
+                font-size: 32px;
+            }
+
+            /* Adjust photo heights */
+            .photo-single img {
+                height: 200px;
+            }
+
+            /* Reduce card padding */
+            .example-card,
+            .voice-card,
+            .app-card {
+                padding: 24px;
+            }
+
+            .application-example {
+                padding: 30px;
+            }
+
+            .photo-principles {
+                padding: 24px;
+            }
+
+            /* Navigation adjustments */
+            .slide-nav {
+                bottom: 20px;
+                padding: 5px 7px;
+            }
+
+            .nav-hotspot {
+                height: 100px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 640px) {
+            .slide-content {
+                padding: 30px 24px 100px;
+            }
+
+            .content-container {
+                padding-top: 10px;
+            }
+
+            .section-label {
+                font-size: 11px;
+            }
+
+            .logo-display {
+                min-height: 200px;
+            }
+
+            .logo-display img {
+                max-width: 280px;
+            }
+
+            .brand-statement {
+                padding: 40px 0 80px;
+            }
+
+            /* Further reduce spacing */
+            .colour-grid,
+            .tint-grid,
+            .weight-showcase,
+            .gradient-grid,
+            .card-showcase,
+            .photo-grid,
+            .do-dont-grid,
+            .app-grid {
+                gap: 12px;
+                margin-top: 20px;
+            }
+
+            /* Tint grid and photo grid go to single column on mobile */
+            .tint-grid,
+            .photo-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Compact cards */
+            .colour-info,
+            .gradient-info {
+                padding: 20px;
+            }
+
+            .tint-info {
+                padding: 16px;
+            }
+
+            .colour-swatch {
+                height: 80px;
+            }
+
+            .tint-swatch {
+                height: 50px;
+            }
+
+            /* Type adjustments */
+            .type-sample {
+                font-size: 24px;
+                padding: 20px;
+            }
+
+            .weight-card .sample {
+                font-size: 28px;
+            }
+
+            .weight-card {
+                padding: 20px;
+            }
+
+            /* Reduce gradient heights */
+            .gradient-showcase {
+                height: 120px;
+            }
+
+            /* Compact examples */
+            .example-card,
+            .voice-card,
+            .app-card {
+                padding: 20px;
+            }
+
+            .application-example {
+                padding: 24px;
+            }
+
+            .photo-principles {
+                padding: 20px;
+            }
+
+            .photo-single img {
+                height: 180px;
+            }
+
+            /* Navigation for mobile */
+            .slide-nav {
+                bottom: 15px;
+                padding: 4px 6px;
+            }
+
+            .nav-btn {
+                width: 20px;
+                height: 20px;
+            }
+
+            .nav-btn svg {
+                width: 12px;
+                height: 12px;
+            }
+
+            .slide-indicators {
+                padding: 0 9px;
+                gap: 3px;
+            }
+
+            .indicator {
+                width: 3px;
+                height: 3px;
+            }
+
+            .nav-hotspot {
+                height: 80px;
+            }
+        }
+
+        /* Landscape mobile/small tablets */
+        @media (max-width: 900px) and (orientation: landscape) {
+            .slide-content {
+                padding: 30px 50px 80px;
+            }
+
+            .brand-statement {
+                padding: 30px 0 60px;
+            }
+        }
+
+        /* Logo Display */
+        .logo-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .logo-display img {
+            max-width: 500px;
+            height: auto;
+        }
+
+        .logo-notes {
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-top: 130px;
+            max-width: 40%;
+        }
+
+        /* Brand Statement */
+        .brand-statement {
+            font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.3;
+            text-align: center;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 80px 0 130px;
+        }
+
+        /* Colour Palette */
+        .colour-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .colour-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .colour-swatch {
+            width: 100%;
+            height: 120px;
+        }
+
+        .colour-info {
+            padding: 30px;
+        }
+
+        .colour-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .colour-values {
+            font-size: 14px;
+            line-height: 1.8;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .colour-usage {
+            font-family: 'Figtree', sans-serif;
+        }
+
+        /* Tint colours - smaller cards */
+        .tint-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .tint-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tint-swatch {
+            width: 100%;
+            height: 60px;
+        }
+
+        .tint-info {
+            padding: 20px;
+        }
+
+        .tint-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tint-values {
+            font-size: 12px;
+            line-height: 1.6;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        /* Typography */
+        .type-specimen {
+            margin-bottom: 40px;
+        }
+
+        .type-display {
+            font-size: clamp(3rem, 4vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .type-sample {
+            font-size: 42px;
+            line-height: 1.4;
+            padding: 30px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .weight-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .weight-card {
+            text-align: center;
+            padding: 24px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .weight-card .sample {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .weight-card .label {
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Gradient Showcase */
+        .gradient-showcase {
+            height: 120px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .gradient-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .gradient-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gradient-showcase {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .gradient-primary {
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+        }
+
+        .gradient-light {
+            background: linear-gradient(45deg, rgba(65,194,207,0.35) 1%, rgba(184,192,255,0.31) 53%), #fff;
+        }
+
+        .gradient-info {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Card Showcase */
+        .card-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .example-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+        }
+
+        .example-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 10px;
+            padding: 2px;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .example-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .example-card p {
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Imagery */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .photo-card {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            aspect-ratio: 16/9;
+            transform: scale(1.15);
+        }
+
+        .photo-single {
+            margin-top: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 320px;
+        }
+
+        .photo-single img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.3);
+        }
+
+        .photo-principles {
+            margin-top: 30px;
+            padding: 30px;
+            background: #fff;
+            border-radius: 8px;
+        }
+
+        .photo-principles ul {
+            margin-top: 12px;
+            margin-left: 20px;
+            line-height: 1.8;
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 300;
+        }
+
+        /* Applications */
+        .application-example {
+            margin-top: 30px;
+            padding: 40px;
+            background: #f5f5f5;
+            border-radius: 12px;
+        }
+
+        .application-notes {
+            margin-top: 20px;
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .application-notes ul {
+            margin-top: 12px;
+            margin-left: 20px;
+            font-weight: 300;
+        }
+
+        /* Voice Principles */
+        .voice-principles {
+            margin-top: 30px;
+        }
+
+        .voice-card {
+            margin-bottom: 30px;
+            padding: 32px;
+            background: linear-gradient(45deg, rgba(65,194,207,0.35) 1%, rgba(184,192,255,0.31) 53%), #fff;
+            border-radius: 8px;
+        }
+
+        .voice-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .voice-card p {
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* Contact */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .contact-info h2 {
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-details {
+            font-size: 16px;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        .contact-logo {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-logo img {
+            width: 150px;
+            height: auto;
+        }
+
+        .do-dont-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .do-dont-card {
+            padding: 24px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .do-dont-card strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .do-dont-card ul {
+            margin-left: 20px;
+            line-height: 1.8;
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 300;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .app-card {
+            padding: 32px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .app-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .app-card p {
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Presentation Container -->
+    <div class="presentation">
+        <div class="slides" id="slides">
+
+            <!-- SLIDE 1: Cover -->
+            <div class="slide slide-cover">
+                <div class="slide-content">
+                    <!-- Decorative gradient circles -->
+                    <div class="gradient-circle gradient-circle-1"></div>
+                    <div class="gradient-circle gradient-circle-2"></div>
+                    <div class="gradient-circle gradient-circle-3"></div>
+
+                    <div class="cover-container">
+                        <div class="cover-logo">
+                            <img src="../../knowledge/ac-brand/AC-logo-teal-icon-white-type.svg" alt="Applied Creativity">
+                        </div>
+                        <div class="cover-title">
+                            <div class="cover-gif">
+                                <img src="../../knowledge/ac-brand/brain-jar.gif" alt="Brain in jar">
+                            </div>
+                            <h1>Brand<br>Guidelines</h1>
+                            <p class="cover-version">Version 1.0 December 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Primary Logo -->
+            <div class="slide slide-gradient">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Identity</div>
+                        <h1 class="page-title">Primary Logo</h1>
+                        <div class="logo-display">
+                            <img src="../../knowledge/ac-brand/AC-logo-teal-icon.svg" alt="Applied Creativity Logo">
+                        </div>
+                        <div class="logo-notes">
+                            <p><strong>Usage:</strong> Use this logo on light backgrounds and gradient backgrounds. Maintain clear space around the logo equal to the height of the icon element. Never distort, rotate, or alter the logo colours.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Logo Dark -->
+            <div class="slide slide-dark">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Identity</div>
+                        <h1 class="page-title">Logo on Dark Backgrounds</h1>
+                        <div class="logo-display">
+                            <img src="../../knowledge/ac-brand/AC-logo-teal-icon-white-type.svg" alt="Applied Creativity Logo White">
+                        </div>
+                        <div class="logo-notes">
+                            <p><strong>Usage:</strong> Use this version on dark backgrounds to ensure optimal legibility. The white text ensures the brand name remains clear whilst the icon retains its distinctive gradient identity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: Brand Statement -->
+            <div class="slide slide-white">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Positioning</div>
+                        <h1 class="page-title">Brand Statement</h1>
+                        <div class="brand-statement">
+                            Your skills are becoming abundant, your judgment is what's scarce.
+                        </div>
+                        <p class="page-subtitle">Applied Creativity develops creative leadership capability across organisations. We help teams think differently, collaborate more effectively, and utilise AI to solve the problems that matter.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: Colour Palette -->
+            <div class="slide slide-light-grey">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Visual Identity</div>
+                        <h1 class="page-title">Colour Palette</h1>
+                        <div class="colour-grid">
+                            <div class="colour-card">
+                                <div class="colour-swatch" style="background: #41c2cf;"></div>
+                                <div class="colour-info">
+                                    <div class="colour-name">Teal</div>
+                                    <div class="colour-values">
+                                        HEX: #41c2cf<br>
+                                        RGB: 65, 194, 207<br>
+                                        <span class="colour-usage">Usage: Primary brand colour</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="colour-card">
+                                <div class="colour-swatch" style="background: #b8c0ff;"></div>
+                                <div class="colour-info">
+                                    <div class="colour-name">Lilac</div>
+                                    <div class="colour-values">
+                                        HEX: #b8c0ff<br>
+                                        RGB: 184, 192, 255<br>
+                                        <span class="colour-usage">Usage: Secondary brand colour</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="colour-card">
+                                <div class="colour-swatch" style="background: #000;"></div>
+                                <div class="colour-info">
+                                    <div class="colour-name">Black</div>
+                                    <div class="colour-values">
+                                        HEX: #000000<br>
+                                        RGB: 0, 0, 0<br>
+                                        <span class="colour-usage">Usage: Primary text, backgrounds</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="colour-card">
+                                <div class="colour-swatch" style="background: #B5E7B5;"></div>
+                                <div class="colour-info">
+                                    <div class="colour-name">Mint</div>
+                                    <div class="colour-values">
+                                        HEX: #B5E7B5<br>
+                                        RGB: 181, 231, 181<br>
+                                        <span class="colour-usage">Usage: Accent, highlights, energy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tint-grid">
+                            <div class="tint-card">
+                                <div class="tint-swatch" style="background: #cce9ef;"></div>
+                                <div class="tint-info">
+                                    <div class="tint-name">Light Teal</div>
+                                    <div class="tint-values">
+                                        HEX: #cce9ef<br>
+                                        RGB: 204, 233, 239<br>
+                                        <span class="colour-usage">Usage: Light backgrounds</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tint-card">
+                                <div class="tint-swatch" style="background: #eaecfe;"></div>
+                                <div class="tint-info">
+                                    <div class="tint-name">Light Lilac</div>
+                                    <div class="tint-values">
+                                        HEX: #eaecfe<br>
+                                        RGB: 234, 236, 254<br>
+                                        <span class="colour-usage">Usage: Light backgrounds</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tint-card" style="border: 2px solid white;">
+                                <div class="tint-swatch" style="background: #f5f5f5;"></div>
+                                <div class="tint-info">
+                                    <div class="tint-name">Light Grey</div>
+                                    <div class="tint-values">
+                                        HEX: #f5f5f5<br>
+                                        RGB: 245, 245, 245<br>
+                                        <span class="colour-usage">Usage: Neutral backgrounds, cards</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tint-card">
+                                <div class="tint-swatch" style="background: #dbefd8;"></div>
+                                <div class="tint-info">
+                                    <div class="tint-name">Light Mint</div>
+                                    <div class="tint-values">
+                                        HEX: #dbefd8<br>
+                                        RGB: 219, 239, 216<br>
+                                        <span class="colour-usage">Usage: Subtle accent backgrounds</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: Typography -->
+            <div class="slide slide-white">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Typography</div>
+                        <h1 class="page-title">Primary Typeface</h1>
+                        <div class="type-specimen">
+                            <div class="type-display">Figtree</div>
+                            <p class="page-subtitle">A modern geometric sans-serif that balances professionalism with approachability.</p>
+                        </div>
+                        <div class="type-sample">
+                            ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+                            abcdefghijklmnopqrstuvwxyz<br>
+                            0123456789 !@£$%^&*()
+                        </div>
+                        <div class="weight-showcase">
+                            <div class="weight-card">
+                                <div class="sample" style="font-weight: 300;">Aa</div>
+                                <div class="label">Light (300)</div>
+                            </div>
+                            <div class="weight-card">
+                                <div class="sample" style="font-weight: 400;">Aa</div>
+                                <div class="label">Regular (400)</div>
+                            </div>
+                            <div class="weight-card">
+                                <div class="sample" style="font-weight: 600;">Aa</div>
+                                <div class="label">Semibold (600)</div>
+                            </div>
+                            <div class="weight-card">
+                                <div class="sample" style="font-weight: 700;">Aa</div>
+                                <div class="label">Bold (700)</div>
+                            </div>
+                            <div class="weight-card">
+                                <div class="sample" style="font-weight: 800;">Aa</div>
+                                <div class="label">Extra Bold (800)</div>
+                            </div>
+                            <div class="weight-card">
+                                <div class="sample" style="font-weight: 900;">Aa</div>
+                                <div class="label">Black (900)</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 60px; text-align: center;">
+                            <a href="https://fonts.google.com/specimen/Figtree" target="_blank" style="color: #41c2cf; text-decoration: none; font-weight: 600; font-size: 14px;">Download Figtree from Google Fonts</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: Gradient System -->
+            <div class="slide slide-white">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Visual Language</div>
+                        <h1 class="page-title">Gradient System</h1>
+                        <p class="page-subtitle">The brand gradient creates a distinctive visual signature that represents the blend of creativity and analytical thinking.</p>
+                        <div class="gradient-grid">
+                            <div class="gradient-item">
+                                <div class="gradient-showcase gradient-primary"></div>
+                                <div class="gradient-info">
+                                    <strong style="font-family: 'Figtree', sans-serif; font-weight: 700;">Dark Gradient</strong><br>
+                                    linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%)<br><br>
+                                    <span class="colour-usage"><strong>Usage:</strong> Use for headings, accent elements, hover states, and brand moments. Can be applied to text, backgrounds, and borders.</span>
+                                </div>
+                            </div>
+                            <div class="gradient-item">
+                                <div class="gradient-showcase gradient-light"></div>
+                                <div class="gradient-info">
+                                    <strong style="font-family: 'Figtree', sans-serif; font-weight: 700;">Light Gradient</strong><br>
+                                    linear-gradient(45deg, rgba(65,194,207,0.35) 1%, rgba(184,192,255,0.31) 53%)<br><br>
+                                    <span class="colour-usage"><strong>Usage:</strong> Use for subtle background overlays and ambient brand moments. Always layer over white backgrounds.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-showcase">
+                            <div class="example-card">
+                                <h3>Gradient Border</h3>
+                                <p>Cards use a subtle gradient border to create visual interest.</p>
+                            </div>
+                            <div class="example-card">
+                                <h3>Clean Layout</h3>
+                                <p>White backgrounds with generous padding ensure readability.</p>
+                            </div>
+                            <div class="example-card">
+                                <h3>Consistent Style</h3>
+                                <p>12px border radius creates a modern, approachable feel.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: Icons -->
+            <div class="slide slide-white">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Visual Language</div>
+                        <h1 class="page-title">Icon System</h1>
+                        <p class="page-subtitle">We use Lucide Icons for all interface and presentation elements. Icons should be used sparingly and purposefully to support content, not decorate it.</p>
+
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 40px;">
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="brain-circuit" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">brain-circuit</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="lightbulb" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">lightbulb</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="presentation" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">presentation</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="sparkles" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">sparkles</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="target" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">target</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="users" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">users</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="trending-up" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">trending-up</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="zap" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">zap</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="compass" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">compass</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="puzzle" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">puzzle</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="rocket" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">rocket</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 64px; height: 64px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, rgba(65,194,207,0.1) 1%, rgba(184,192,255,0.1) 53%); border-radius: 12px;">
+                                    <i data-lucide="award" style="width: 36px; height: 36px; stroke: #41c2cf;"></i>
+                                </div>
+                                <p style="font-size: 14px; font-weight: 600;">award</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 40px; padding: 20px; background: #f5f5f5; border-radius: 8px;">
+                            <strong>Icon Usage:</strong>
+                            <ul style="margin-top: 12px; margin-left: 20px; line-height: 1.8; font-size: clamp(1rem, 1.2vw, 1.125rem);">
+                                <li>Use icons at 24px, 36px, or 56px sizes</li>
+                                <li>Apply teal (#41c2cf) or gradient stroke colours</li>
+                                <li>Maintain 1.5-2px stroke weight for consistency</li>
+                                <li>Icons from lucide.dev icon library</li>
+                            </ul>
+                        </div>
+                        <div style="margin-top: 60px; text-align: center;">
+                            <a href="https://lucide.dev" target="_blank" style="color: #41c2cf; text-decoration: none; font-weight: 600; font-size: 14px;">Browse the full Lucide icon library</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: Conceptual Approach -->
+            <div class="slide slide-white">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Imagery</div>
+                        <h1 class="page-title">Conceptual Approach</h1>
+                        <div class="photo-single">
+                            <img src="../../knowledge/ac-brand/ac-images/Eye.jpg" alt="Perception and insight">
+                        </div>
+                        <p class="page-subtitle" style="margin-top: 20px;">We use unexpected, intelligent imagery to challenge conventional thinking. Our imagery should make people pause, think, and see familiar concepts in new ways.</p>
+                        <div class="do-dont-grid">
+                            <div class="do-dont-card">
+                                <strong>Do:</strong>
+                                <ul>
+                                    <li>Use thought-provoking metaphors</li>
+                                    <li>Create visual intrigue</li>
+                                    <li>Challenge assumptions</li>
+                                </ul>
+                            </div>
+                            <div class="do-dont-card">
+                                <strong>Don't:</strong>
+                                <ul>
+                                    <li>Use generic business imagery</li>
+                                    <li>Include obvious AI aesthetics</li>
+                                    <li>Rely on literal representations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: Imagery Style -->
+            <div class="slide slide-light-grey">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Imagery</div>
+                        <h1 class="page-title">Visual Style</h1>
+                        <p class="page-subtitle">Our imagery, generated with Midjourney, should be conceptual, thought-provoking, and metaphorical. We use visual metaphors to represent complex ideas about thinking, creativity, and judgment.</p>
+                        <div class="photo-grid">
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/ac-images/button.jpg" alt="Creative concept">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/ac-images/mental gearstick.jpg" alt="Mental processes">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/ac-images/Critical Thinking Machine.jpg" alt="Critical thinking">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/ac-images/Jars on shelf.jpg" alt="Organization">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/ac-images/Enrichment.jpg" alt="Enrichment">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/ac-images/Creative Leadership.png" alt="Creative leadership">
+                            </div>
+                        </div>
+                        <div class="photo-principles">
+                            <strong>Imagery Principles:</strong>
+                            <ul>
+                                <li>Use visual metaphors to represent abstract concepts</li>
+                                <li>Favour conceptual imagery over literal representations</li>
+                                <li>Maintain a balance between professional and approachable</li>
+                                <li>Avoid generic stock photography and business clichés</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: Presentations -->
+            <div class="slide slide-light-grey">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Applications</div>
+                        <h1 class="page-title">Presentations</h1>
+                        <p class="page-subtitle">Presentations use the brand's full visual language with impactful typography, gradient backgrounds, and clean card-based layouts.</p>
+                        <div class="photo-grid">
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/slide-1.png" alt="Hero slide example">
+                            </div>
+                            <div class="photo-card" style="border: 3px solid white;">
+                                <img src="../../knowledge/ac-brand/slide-2.png" alt="Learning outcomes slide">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/slide-3.png" alt="Comparison slide">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/slide-4.png" alt="Statement slide on white">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/slide-5.png" alt="Statement slide on black">
+                            </div>
+                            <div class="photo-card">
+                                <img src="../../knowledge/ac-brand/slide-6.png" alt="Contact slide">
+                            </div>
+                        </div>
+                        <div class="application-notes">
+                            <strong>Key Elements:</strong>
+                            <ul>
+                                <li>Gradient backgrounds for hero slides</li>
+                                <li>White or light backgrounds for content-heavy slides</li>
+                                <li>Large, bold typography for headlines</li>
+                                <li>Card-based layouts with gradient borders</li>
+                                <li>Generous white space throughout</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: Digital Applications -->
+            <div class="slide slide-white">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Applications</div>
+                        <h1 class="page-title">Digital Presence</h1>
+                        <div class="app-grid">
+                            <div class="app-card">
+                                <h3>Social Media</h3>
+                                <p>Use conceptual imagery with gradient overlays. Keep text minimal and impactful. Favour uncomfortable truths over reassuring advice.</p>
+                            </div>
+                            <div class="app-card">
+                                <h3>Substack Newsletter</h3>
+                                <p>Hero images should be thought-provoking. Use black text on white backgrounds for readability. Strong, punchy paragraphs.</p>
+                            </div>
+                            <div class="app-card">
+                                <h3>Website</h3>
+                                <p>Clean layouts with gradient accents. Card-based content structures. Interactive elements use gradient borders on hover.</p>
+                            </div>
+                            <div class="app-card">
+                                <h3>Documents</h3>
+                                <p>Professional layouts with brand colours used sparingly. Gradient headers. Clear hierarchy with Figtree weights.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 12: Voice Principles -->
+            <div class="slide slide-white">
+                <div class="slide-content">
+                    <div class="content-container">
+                        <div class="section-label">Brand Voice</div>
+                        <h1 class="page-title">Voice Principles</h1>
+                        <div class="voice-principles">
+                            <div class="voice-card">
+                                <h3>Direct & Provocative</h3>
+                                <p>We choose uncomfortable truths over reassuring advice. No softening, no hedging. If it needs saying, we say it clearly.</p>
+                            </div>
+                            <div class="voice-card">
+                                <h3>Concrete & Specific</h3>
+                                <p>Prefer concrete examples over abstract concepts. Specific data over rounded numbers. Real situations over hypotheticals.</p>
+                            </div>
+                            <div class="voice-card">
+                                <h3>Judgment Over Automation</h3>
+                                <p>Focus on building capability, not dependency. The goal is to make ourselves redundant by developing judgment in others.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 13: Contact -->
+            <div class="slide slide-dark">
+                <div class="slide-content">
+                    <div class="contact-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%;">
+                        <h2 style="font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 800; margin-bottom: 40px; background: linear-gradient(45deg, rgb(65,194,207) 1%, rgb(184,192,255) 53%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Think Better Together</h2>
+                        <p style="font-size: clamp(1.125rem, 1.5vw, 1.5rem); font-weight: 300; margin-bottom: 80px;">www.applied-creativity.co.uk</p>
+                        <img src="../../knowledge/ac-brand/AC-logo-teal-icon-white-type.svg" alt="Applied Creativity" style="width: 180px; height: auto; margin-bottom: 30px;">
+                        <p style="font-size: 14px; font-weight: 300; color: #999;">© Applied Creativity 2025</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Hotspot -->
+        <div class="nav-hotspot" id="navHotspot"></div>
+
+        <!-- Navigation Controls -->
+        <div class="slide-nav" id="slideNav">
+            <button class="nav-btn" id="prevBtn" onclick="previousSlide()">
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <div class="slide-indicators" id="indicators"></div>
+            <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+                <i data-lucide="chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Slide Navigation -->
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 14;
+        const slidesContainer = document.getElementById('slides');
+
+        // Initialize indicators
+        function initIndicators() {
+            const indicatorContainer = document.getElementById('indicators');
+            indicatorContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator' + (i === 0 ? ' active' : '');
+                indicator.onclick = () => goToSlide(i);
+                indicatorContainer.appendChild(indicator);
+            }
+        }
+
+        // Update slide position
+        function updateSlide() {
+            slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Update active slide class for animations
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update indicators
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            // Reinitialize Lucide icons after DOM changes
+            lucide.createIcons();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            }
+        });
+
+        // Premium Navigation Hover Effect
+        const navHotspot = document.getElementById('navHotspot');
+        const slideNav = document.getElementById('slideNav');
+        let hideTimeout;
+        let showTimeout;
+
+        navHotspot.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            clearTimeout(showTimeout);
+            showTimeout = setTimeout(() => {
+                slideNav.classList.add('visible');
+            }, 100);
+        });
+
+        navHotspot.addEventListener('mouseleave', () => {
+            clearTimeout(showTimeout);
+            clearTimeout(hideTimeout);
+            hideTimeout = setTimeout(() => {
+                slideNav.classList.remove('visible');
+            }, 400);
+        });
+
+        // Keep nav visible when hovering directly over it
+        slideNav.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            slideNav.classList.add('visible');
+        });
+
+        slideNav.addEventListener('mouseleave', () => {
+            clearTimeout(hideTimeout);
+            hideTimeout = setTimeout(() => {
+                slideNav.classList.remove('visible');
+            }, 400);
+        });
+
+        // Initialize
+        initIndicators();
+        lucide.createIcons();
+
+        // Set first slide as active on load
+        document.querySelector('.slide').classList.add('active');
+    </script>
+
+</body>
+</html>

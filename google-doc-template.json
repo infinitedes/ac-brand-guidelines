@@ -1,0 +1,99 @@
+{
+  "templateName": "Applied Creativity Google Doc Template",
+  "description": "Style guide for Google Docs based on the master template. Use these specifications when creating any Google Docs for Applied Creativity.",
+  "source": "https://docs.google.com/document/d/18yqk7o7NdHblU7UIKYXpjeVwASitcfHC2HZ3KkNY850/edit?usp=sharing",
+
+  "typography": {
+    "primaryFont": "Figtree",
+    "fallbackFont": "Arial",
+    "weights": {
+      "regular": 400,
+      "bold": 800
+    },
+    "sizes": {
+      "heading1": "20pt",
+      "heading2": "16pt",
+      "heading3": "15pt",
+      "heading4": "13pt",
+      "heading5": "12pt",
+      "heading6": "11pt",
+      "body": "11pt"
+    }
+  },
+
+  "colors": {
+    "text": {
+      "primary": "#000000",
+      "secondary": "#666666",
+      "accent": "#434343"
+    },
+    "links": "#1155cc"
+  },
+
+  "headingStyles": {
+    "h1": {
+      "font": "Figtree",
+      "size": "20pt",
+      "weight": 800,
+      "color": "#000000",
+      "usage": "Document title or main section titles"
+    },
+    "h2": {
+      "font": "Figtree",
+      "size": "16pt",
+      "weight": 800,
+      "color": "#000000",
+      "usage": "Major section headings"
+    },
+    "h3ToH6": {
+      "font": "Figtree",
+      "sizes": "15pt down to 11pt",
+      "weight": 400,
+      "usage": "Subsections and minor headings"
+    }
+  },
+
+  "spacing": {
+    "lineHeight": "1.15x",
+    "paragraphSpacing": {
+      "beforeHeadings": "3-20pt depending on hierarchy",
+      "afterHeadings": "3-20pt depending on hierarchy",
+      "betweenParagraphs": "standard"
+    }
+  },
+
+  "pageSettings": {
+    "size": "A4 (595pt × 841pt)",
+    "margins": "Standard Google Docs margins"
+  },
+
+  "documentStructure": {
+    "header": {
+      "includesLogo": true,
+      "logoSize": "102×51px",
+      "placement": "Top of document"
+    },
+    "title": {
+      "font": "Figtree",
+      "weight": 800,
+      "position": "Below header/logo"
+    },
+    "footer": {
+      "alignment": "Right-aligned",
+      "indent": "-31.5pt to -39pt (negative indent)",
+      "marginTop": "2pt",
+      "content": "Contact information",
+      "usage": "Use for contact details or document metadata"
+    }
+  },
+
+  "implementationNotes": [
+    "Figtree is the primary brand font - use for all headings and body text",
+    "Use Figtree 800 weight for titles and H1/H2 headings to create hierarchy",
+    "Body text and lower-level headings use Figtree regular (400 weight)",
+    "Footer uses distinctive right-alignment with negative indent for visual interest",
+    "Logo placement at top establishes brand presence without overwhelming content",
+    "Hierarchical heading structure (H1-H6) maintains clear content organization",
+    "Consistent spacing creates professional, readable documents"
+  ]
+}
